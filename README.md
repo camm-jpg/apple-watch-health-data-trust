@@ -1,6 +1,8 @@
 # would you trust your watch?
 
-group msc project. my part was reading 124 reddit posts and comments about apple watch health data, grouping them into themes, then checking those themes with python.
+i built a dataset of 124 reddit posts and comments to find out when people trust apple watch health data, when they share it, and when they turn it off. i coded every post myself, grouped the concerns into themes, and tested my reading against a python clustering model. the model mostly disagreed with itself, and that disagreement is part of the finding.
+
+adapted from a group msc project. the reddit data is mine. i collected it, coded it, and built everything on this page myself.
 
 people do not just use health data. they decide whether to trust it, share it, or turn it off. i read what they say when that trust breaks.
 
@@ -10,97 +12,89 @@ people do not just use health data. they decide whether to trust it, share it, o
 
 </div>
 
-each blip is one post or comment. blips that sit close together use similar words. bright colours match the three themes on the watch face. the colours mix together instead of sitting in separate groups, because most people were worried about more than one thing at once. the sweep is just the radar look, it does not encode anything. still version: [watch_radar.png](assets/watch_radar.png).
+each blip is one of the 124 posts or comments i coded. blips sit close together when my paraphrases used similar words. the three bright colours are the biggest themes. the dim blips are the other 47 posts. the colours mix because people rarely had only one concern. still version: [watch_radar.png](assets/watch_radar.png).
 
 ## why i did this
 
 a watch knows things about your body that you might not know yourself. your heart, your sleep, maybe even what is said around it. so the real question is not whether the sensors work. it is whether people trust what the watch tells them, and whether they trust where that data goes next. if they do not, they turn features off, stop wearing it, or hand their data to someone else who will explain it. i wanted to hear how people actually talk about that, in their own words, before anyone designs another settings screen.
 
-i read 16 reddit threads from 2023 to 2026 and paraphrased 124 posts and top comments in my own words. no usernames, no verbatim quotes, and the paraphrased dataset is not in this repo, so nobody can search their way back to a person.
+i picked 16 reddit threads from 2023 to 2026 and rewrote 124 posts and top comments in my own words. no usernames, no verbatim quotes, and the paraphrased dataset stays out of this repo, so nobody can search their way back to a person.
 
-124 is a starting point. this is a pilot sample, not a survey of apple watch users. counts below describe this sample only, and some themes lean on one or two big threads. all 25 listening items came from two threads, and 25 of the 35 items in the biggest theme came from one thread about a blood pressure alert.
+124 posts is enough to hear the language people use about trust. it is not enough to say how common each worry is among watch owners, so i treat the counts as a map of this sample. two threads drive the ranking, and 25 of the 35 items in the biggest theme came from one thread about a blood pressure alert. i keep them in because they show what a launch moment sounds like, but i would not rank themes for all watch users from this sample alone.
 
-## themes from reading
+## what i found
 
-i grouped the items into themes by reading them. each item got one main theme, even when it touched several. that forced choice is part of why the blips above mix.
+i coded all 124 posts myself and forced one main theme per post, even when it raised several concerns. that was a deliberate choice, and it is where the themes start to leak into each other. counts show the main concern, not every mention.
 
 ![theme counts](assets/theme_counts.png)
 
-| theme | count |
-|---|---:|
-| one number lies. a whole week doesn't. | 35 of 124 |
-| wait, is it listening to me? | 25 of 124 |
-| i'll share it. but i choose who. | 17 of 124 |
-| apple shows the number, not what it means | 15 of 124 |
-| is apple actually the safe one? | 14 of 124 |
-| who can even see this stuff? | 10 of 124 |
-| i can't stop it collecting | 7 of 124 |
-| ungrouped | 1 of 124 |
+| theme | what people meant | count |
+|---|---|---:|
+| i trust the pattern, not one reading | alerts and trends felt useful, single measurements felt shaky | 35 of 124 |
+| is my watch listening to me? | new audio features made people worry about recording and consent | 25 of 124 |
+| my doctor can see it. my insurer cannot. | sharing depended on who receives it | 17 of 124 |
+| apple gives me numbers but never explains them | people wanted interpretation, not just measurements | 15 of 124 |
+| do i trust apple with my health data? | people debated whether apple deserves trust as the company holding it | 14 of 124 |
+| who else can see my health data? | people were unsure which people, apps, or companies had access | 10 of 124 |
+| i cannot turn the tracking off | people felt collection continued without enough control | 7 of 124 |
+| did not fit a theme | one post sat outside the other themes | 1 of 124 |
 
-one person ignored the health features for years, then the watch flagged a heart pattern over several nights and they finally saw a doctor. that is the biggest theme in one story. trust comes from the pattern and the alert being right, not from any single number being exact. calories get much less trust than sleep or heart patterns.
+### patterns earned trust. single readings did not.
 
-sharing works the same way. a doctor is fine for a lot of people. an insurer is not. people think in recipients, not data types, and the settings screen is not where that decision really happens.
+one person ignored the health features for years, then the watch flagged a heart pattern over several nights and they finally saw a doctor. that story captures the biggest theme. people trusted repeated patterns and alerts that proved useful. they were much less convinced by one-off numbers, especially calories.
 
-there is also a meaning gap. apple shows numbers without saying what they mean, so people hand a full health export to third-party tools or ai chatbots to get an explanation. that trade is its own privacy problem.
+### sharing depended on who receives it
 
-## what i would test next
+a doctor was acceptable to many people. an insurer was not. people thought about who would receive the data, not which data type was being shared. that means the sharing decision starts before the settings screen.
 
-these are hypotheses from a pilot, not findings. if i worked on this product, these are the decisions i would put in front of the team that owns health features and sharing settings.
+### apple explained too little, so people went elsewhere
 
-- put a plain sentence next to every health number, then measure whether people export their data to outside tools less often.
-- when someone shares health data, show exactly who gets it before they confirm. measure completed shares and cancelled shares.
-- make it obvious when audio features are active, and opt in rather than opt out. measure opt-outs and whether people keep the feature on.
+apple showed people numbers without saying what they meant. some responded by handing a full health export to third-party tools or ai chatbots. weak explanation created a new privacy risk.
 
-## python cross-check
+## what i would change and measure
 
-after the themes, i ran a python check. tf-idf turned the words in each paraphrase into scores. kmeans grouped items by those scores, trying 5 to 10 groups, seed 42 so the run repeats.
+three decisions i would put in front of the team that owns health features and sharing settings, in this order.
 
-the groups were weak. silhouette scores were 0.023 to 0.028, close to zero, which means the clusters overlap a lot. weak clusters do not prove the themes are wrong, and clean clusters would not prove them right. so the clusters did not change the themes. they were a check on the reading, and the reading held up better.
+- **explain the number where people see it.** add one plain sentence beside each health reading. measure outside exports, support questions, and whether people keep the feature on.
+- **name who receives it before sharing.** show exactly who gets the data before confirmation. measure completed shares, cancelled shares, and changes to sharing settings.
+- **make listening visible and opt-in.** show clearly when audio features are active. measure opt-in rate, opt-outs, complaints, and whether people keep the feature on.
 
-![cluster map](assets/cluster_map.png)
+these are testable responses to a small sample, not proven fixes.
 
-this map colours the same 124 items by cluster instead of theme, which is why the colours mean something different here. if the clusters were clean, each colour would sit in its own patch. they do not. one cluster did line up with the blood pressure items, and one with the audio and listening items. the rest were loose. `data/processed/theme_by_cluster.csv` has the counts behind that.
+## i tested my themes against an algorithm
 
-the notebook in this repo is a simplified redo from the aggregated counts. it shows the theme maths and a tiny made-up example of how tf-idf scoring works. the original coursework script used scikit-learn on the paraphrases.
+after coding the posts myself, i used python to challenge my own grouping. tf-idf scored the words in each paraphrase, and kmeans tried grouping the posts into 5 to 10 clusters, seed 42 so the run repeats.
 
-## my part and the group part
+the clusters were messy. silhouette scores stayed between 0.023 and 0.028, close to zero, so the computer groups overlapped heavily. i did not use them to rename the themes. weak clusters do not prove my reading was wrong, and clean clusters would not have proved it was right. they told me the concerns overlap, which matched what i saw while coding. `data/processed/theme_by_cluster.csv` shows how my themes spread across the computer groups.
 
-group project, submitted 22 november 2026 as msc coursework. my contribution was leading the reddit analysis, paraphrasing and tagging the 124 items, grouping the themes, running the python clustering check, interviewing one participant, and comparing themes across the reddit, interview, and survey material. the listening theme only showed up on reddit, not in interviews, which is worth knowing before anyone builds on it. the wider project, including the other interviews, survey, and design work, was the group's.
+the notebook reproduces the counts and charts from the aggregated data in this repo. the original clustering ran on the withheld paraphrases, so the notebook shows the published results and a worked example of the scoring method instead.
 
-the same trust questions show up in games. who sees my telemetry, is voice chat recorded, what does anti-cheat actually watch. that is the research i want to do next.
+## what this can and cannot claim
 
-## limits
+this dataset shows how 124 reddit posts and comments talked about trust. it does not estimate how common each concern is among apple watch users. reddit posters are self-selected, people post when something surprised or worried them, two threads supplied a large share of the sample, and paraphrasing removes tone and detail.
 
-- 124 items from 16 threads is small, and big threads weigh heavy, as noted above.
-- reddit posters are not apple watch users in general. people post when something surprised or worried them.
-- paraphrases lose tone and detail. themes are one reading of the items, grouped by hand, one main theme per item.
-- this part is secondary data only. nobody was asked anything directly in the reddit analysis.
-- clusters were weak, so no claim rests on them.
+forcing one main theme per post made counting possible, but it understates how often concerns overlapped. i treat the themes as a map of concerns to investigate, not as separate types of user.
 
 more detail is in [docs/methods_and_limits.md](docs/methods_and_limits.md).
 
-## how this scales
+## how i would run this again
 
-the method is the repeatable part. paraphrase, tag, group into themes, check with python. the same steps could run again after every os update or new health feature, and the themes could be compared over time instead of described once. the listening theme only exists because a new audio feature launched, so a before-and-after run is exactly where this earns its keep.
+i would rerun the same thread picking, paraphrasing, and coding rules before and after a major os update. that would show whether a new feature created a new concern, made an old concern louder, or changed the words people used. the listening theme only exists because a new audio feature launched, so a before-and-after run is exactly where this earns its keep.
 
-a bigger sample, more threads and more subreddits with the same rules, would let a team decide which themes are stable and which were one loud thread. checking against interviews and a survey would show which concerns people raise unprompted and which only appear when asked.
+a broader sample would test whether the biggest themes survive outside a few large threads. interviews and a survey could then check which concerns people raise unprompted and which only appear when asked directly.
 
-the same questions apply to any product that collects personal data. who sees it, is it listening, can i stop it. the watch is just where i started.
+the same questions apply to any product that collects personal data. who sees it, is it listening, can i stop it. the watch is just where i started. i want to apply the same approach to games next: who sees player data, whether voice chat is recorded, and what anti-cheat actually watches.
 
-## files in this repo
+## provenance
 
-- `README.md` is this page.
-- `notebooks/01_reddit_themes.ipynb` redoes the counts and charts in beginner python, plus a small tf-idf example.
-- `assets/watch_radar.gif` is the watch face at the top. `assets/watch_radar.png` is a still frame.
-- `assets/theme_counts.png` is the theme chart. `assets/cluster_map.png` is the cluster map in the python section.
-- `data/processed/theme_counts.csv` has theme counts and shares.
-- `data/processed/cluster_summary.csv` has the k = 6 cluster sizes.
-- `data/processed/theme_by_cluster.csv` shows how themes spread across clusters.
-- `docs/methods_and_limits.md` explains method choices and limits.
-- `requirements.txt` lists the python packages the notebook needs.
-- `.gitignore` keeps raw data and local files out of git.
+adapted from a group msc project submitted in november 2026. i collected and coded the reddit dataset myself, then rebuilt this analysis and visualisation independently. the group's wider work is not included in this repo because it is not mine to show.
 
-## say hi
+## explore the work
+
+- `notebooks/01_reddit_themes.ipynb` reproduces the counts and charts from the aggregated data.
+- `data/processed/theme_counts.csv` has the theme counts. `data/processed/theme_by_cluster.csv` shows how themes spread across computer groups.
+- `docs/methods_and_limits.md` records the sampling, coding, privacy, and clustering decisions.
+- `assets/watch_radar.gif` is the animated watch face. `assets/watch_radar.png` is the still version.
 
 cameron.hill@city.ac.uk · [linkedin](https://www.linkedin.com/in/cameronh2601/)
 
