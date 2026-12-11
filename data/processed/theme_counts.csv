@@ -1,0 +1,9 @@
+theme,theme_name,short_label,items,share_percent
+t1,users don't know who can see the data,who can see the data,10,8.06
+t2,users are unable to stop the watch from collecting data,can't stop collection,7,5.65
+t3,sharing is about who is getting the data,sharing depends on recipient,17,13.71
+t4,"useful for trends, but not exact numbers","trends, not exact numbers",35,28.23
+t5,apple is (or isn't) trustworthy,"apple trustworthy, or not",14,11.29
+t6,apple shows users the numbers and not what they mean,"numbers, not meaning",15,12.1
+t7,is the watch listening?,is the watch listening?,25,20.16
+ungrouped,did not fit a theme,ungrouped,1,0.81
