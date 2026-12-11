@@ -2,6 +2,8 @@
 
 group msc project. my part was reading 124 reddit posts and comments about apple watch health data, grouping them into themes, then checking those themes with python.
 
+people do not just use health data. they decide whether to trust it, share it, or turn it off. i read what they say when that trust breaks.
+
 <div align="center">
 
 <img src="assets/watch_radar.gif" width="420" alt="apple watch face showing the three most common themes from 124 reddit posts and comments, with one blip per post or comment and a radar sweep passing over them" />
@@ -14,7 +16,7 @@ each blip is one post or comment. blips that sit close together use similar word
 
 a watch knows things about your body that you might not know yourself. your heart, your sleep, maybe even what is said around it. so the real question is not whether the sensors work. it is whether people trust what the watch tells them, and whether they trust where that data goes next. if they do not, they turn features off, stop wearing it, or hand their data to someone else who will explain it. i wanted to hear how people actually talk about that, in their own words, before anyone designs another settings screen.
 
-hi, i'm cameron. i read 16 reddit threads from 2023 to 2026 and paraphrased 124 posts and top comments in my own words. no usernames, no verbatim quotes, and the paraphrased dataset is not in this repo, so nobody can search their way back to a person.
+i read 16 reddit threads from 2023 to 2026 and paraphrased 124 posts and top comments in my own words. no usernames, no verbatim quotes, and the paraphrased dataset is not in this repo, so nobody can search their way back to a person.
 
 124 is a starting point. this is a pilot sample, not a survey of apple watch users. counts below describe this sample only, and some themes lean on one or two big threads. all 25 listening items came from two threads, and 25 of the 35 items in the biggest theme came from one thread about a blood pressure alert.
 
@@ -43,7 +45,7 @@ there is also a meaning gap. apple shows numbers without saying what they mean, 
 
 ## what i would test next
 
-these are hypotheses from a pilot, not findings.
+these are hypotheses from a pilot, not findings. if i worked on this product, these are the decisions i would put in front of the team that owns health features and sharing settings.
 
 - put a plain sentence next to every health number, then measure whether people export their data to outside tools less often.
 - when someone shares health data, show exactly who gets it before they confirm. measure completed shares and cancelled shares.
@@ -77,11 +79,13 @@ the same trust questions show up in games. who sees my telemetry, is voice chat 
 
 more detail is in [docs/methods_and_limits.md](docs/methods_and_limits.md).
 
-## next steps
+## how this scales
 
-- scale the sample up, more threads and more subreddits, with the same paraphrase and tagging rules.
-- check the themes against more interviews and a survey.
-- track how themes shift after os updates and new health features, since the listening theme arrived with new audio features.
+the method is the repeatable part. paraphrase, tag, group into themes, check with python. the same steps could run again after every os update or new health feature, and the themes could be compared over time instead of described once. the listening theme only exists because a new audio feature launched, so a before-and-after run is exactly where this earns its keep.
+
+a bigger sample, more threads and more subreddits with the same rules, would let a team decide which themes are stable and which were one loud thread. checking against interviews and a survey would show which concerns people raise unprompted and which only appear when asked.
+
+the same questions apply to any product that collects personal data. who sees it, is it listening, can i stop it. the watch is just where i started.
 
 ## files in this repo
 
