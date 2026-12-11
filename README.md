@@ -10,6 +10,10 @@ group msc project. my part was reading 124 reddit posts and comments about apple
 
 each blip is one post or comment. blips that sit close together use similar words. bright colours match the three themes on the watch face. the colours mix together instead of sitting in separate groups, because most people were worried about more than one thing at once. the sweep is just the radar look, it does not encode anything. still version: [watch_radar.png](assets/watch_radar.png).
 
+## why i did this
+
+a watch knows things about your body that you might not know yourself. your heart, your sleep, maybe even what is said around it. so the real question is not whether the sensors work. it is whether people trust what the watch tells them, and whether they trust where that data goes next. if they do not, they turn features off, stop wearing it, or hand their data to someone else who will explain it. i wanted to hear how people actually talk about that, in their own words, before anyone designs another settings screen.
+
 hi, i'm cameron. i read 16 reddit threads from 2023 to 2026 and paraphrased 124 posts and top comments in my own words. no usernames, no verbatim quotes, and the paraphrased dataset is not in this repo, so nobody can search their way back to a person.
 
 124 is a starting point. this is a pilot sample, not a survey of apple watch users. counts below describe this sample only, and some themes lean on one or two big threads. all 25 listening items came from two threads, and 25 of the 35 items in the biggest theme came from one thread about a blood pressure alert.
